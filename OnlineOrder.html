@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Order Form</title>
+</head>
+<body>
+<h2>Order Form</h2>
+<form id="orderForm">
+
+<p>
+<label>Product Name:</label>
+<input type="text" id="product">
+</p>
+<p>
+<label>Quantity:</label>
+<input type="number" id="quantity">
+</p>
+<p>
+<label>Delivery Time:</label>
+<input type="time" id="delivery">
+</p>
+<button type="submit">Order</button>
+</form>
+<p id="status"></p>
+
+<div id="summarySection">
+        <h3>Order Summary</h3>
+        <p id="summaryText"></p>
+    </div>
+
+<script>
+const orderForm = document.getElementById('orderForm');
+const ProductInput = document.getElementById('product');
+const QuantityInput = document.getElementById('quantity');
+const DeliveryInput = document.getElementById('delivery');
+const status = document.getElementById('status');
+const summarySection = document.getElementById('summarySection');
+const summaryText = document.getElementById('summaryText');
+
+orderForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+    const product = ProductInput.value;
+    const quantity = QuantityInput.value;
+    const delivery = DeliveryInput.value;
+
+    if (product === '') {
+        status.innerText = 'Product name cannot be empty.';
+        status.style.color = 'red';
+        return;
+    }
+    if (quantity <= 0) {
+        status.innerText = 'Quantity must be at least 1 quantity.';
+        status.style.color = 'red';
+        return;
+    }
+    if (delivery === '') {
+        status.innerText = 'Please select a delivery time.';
+        status.style.color = 'red';
+        return;
+    }
+
+    status.innerText = 'Order placed successfully!';
+    status.style.color = 'green';
+
+    summarySection.style.display = 'block';
+            summaryText.innerHTML = `
+                You have ordered <strong>${quantity}</strong> unit 
+                <strong>${product}</strong> which will be delivered at 
+                <strong>${delivery}</strong>.
+            `;
+});
+</script>
+</body>
+</html>

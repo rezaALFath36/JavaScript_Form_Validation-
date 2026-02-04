@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Course Registration</title>
+</head>
+<body>
+<h2>Course Registration</h2>
+<form id="courseForm">
+<p>
+<label>Student Name:</label>
+<input type="text" id="studentName">
+</p>
+<p>
+<label>Course:</label>
+<input type="radio" name="course" value="Web"> Web Programming
+<input type="radio" name="course" value="Design"> Graphic Design
+</p>
+<p>
+
+<label>Schedule:</label>
+<input type="checkbox" class="schedule" value="Mon"> Monday
+<input type="checkbox" class="schedule" value="Tue"> Tuesday
+<input type="checkbox" class="schedule" value="Wed"> Wednesday
+<input type="checkbox" class="schedule" value="Thu"> Thursday
+<input type="checkbox" class="schedule" value="Fri"> Friday
+<input type="checkbox" class="schedule" value="Sat"> Saturday
+</p>
+<button type="submit">Register</button>
+</form>
+<p id="output"></p>
+
+<script>
+const courseForm = document.getElementById('courseForm');
+const output = document.getElementById('output');
+
+courseForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+    const studentName = document.getElementById('studentName').value;
+    const selectedCourse = document.querySelector('input[name="course"]:checked');
+    const selectedSchedules = document.querySelectorAll('.schedule:checked');
+
+    if (studentName === '') {
+        output.innerText = 'Please enter your name.';
+        output.style.color = 'red';
+        return;
+    }
+
+    if (!selectedCourse) {
+        output.innerText = 'Please select a course.';
+        output.style.color = 'red';
+        return;
+    }
+
+    if (selectedSchedules.length === 0) {
+        output.innerText = 'Please select at least one schedule.';
+        output.style.color = 'red';
+        return;
+    }
+
+    let scheduleList = [];
+    selectedSchedules.forEach(schedule => {
+        scheduleList.push(schedule.value);
+    });
+
+    output.innerText = `Registration successful for ${studentName} in ${selectedCourse.value} course on ${scheduleList.join(', ')}.`;
+    output.style.color = 'green';
+});
+</script>
+</body>
+</html>
